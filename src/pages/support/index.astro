@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { app, site } from '../../data/site';
+---
+<BaseLayout title="Video Wallpaper Help & Support | Flow Motion" description="Get started with Video Live Wallpaper Maker. Find Android wallpaper setup guidance, compatibility notes and Flow Motion’s support email.">
+<section class="page-hero"><p class="eyebrow">FLOW MOTION SUPPORT</p><h1>A little help,<br /><span>when you need it.</span></h1><p class="intro">Setup and compatibility help for Video Live Wallpaper Maker.</p></section>
+<section class="reading"><h2>Getting started</h2><ol><li>Open the app and use the add control to select a video from your device.</li><li>Preview your selection. Use the editing controls to adjust the clip and its framing.</li><li>Tap <strong>Set as Wallpaper</strong>, then confirm in Android’s wallpaper preview.</li></ol><p>For a closer look at the controls, visit the <a href={app.url}>product page</a>.</p>
+<h2 id="compatibility">Compatibility &amp; troubleshooting</h2>
+<details><summary>Can I use a video on my lock screen?</summary><p>Lock screen support depends on the device and Android version. Use the destinations offered by your system’s wallpaper chooser. Some devices do not offer the same live wallpaper options for both screens.</p></details>
+<details><summary>The system wallpaper screen does not open.</summary><p>Try the alternative method offered on the app’s main screen. Depending on your app version, it may appear under Troubleshooting as “Try system picker.” If it still does not open, contact us with your phone model, Android version and the exact message shown.</p></details>
+<details><summary>How do I change the video framing?</summary><p>Open the video’s edit control and choose Crop. Pinch to zoom and drag to reposition, then save your changes. Feature access is indicated in the app.</p></details>
+<details><summary>How does the app access my video?</summary><p>You choose a video using the Android system file picker. According to the app’s privacy policy, selected videos are processed locally and are not uploaded to a Flow Motion server. Read the <a href={app.privacy}>full privacy policy</a> for details about file access and analytics.</p></details>
+<section class="note contact"><h2>Still need a hand?</h2><p>Email <a href={`mailto:${site.email}`}>{site.email}</a>. Please include your phone model, Android version, app version, and what happened. A screenshot of the error can help; leave out private information.</p></section></section>
+</BaseLayout>
