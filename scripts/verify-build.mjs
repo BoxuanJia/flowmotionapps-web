@@ -2,7 +2,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-const routes=['/','/apps/','/video-wallpaper/','/support/','/privacy/','/apps/video-wallpaper/privacy/'];
+const routes=['/','/apps/','/video-wallpaper/','/support/','/privacy/','/apps/video-wallpaper/privacy/', '/apps/halovibe/privacy/'];
 const fileFor=path=>join('dist',path.endsWith('/')?`${path}index.html`:path);
 const titles=new Set(), descriptions=new Set();
 let links=0;

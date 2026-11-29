@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { site } from '../../../../data/site';
+---
+<BaseLayout
+  title="HaloVibe Privacy Policy | Flow Motion"
+  description="How HaloVibe handles notifications, audio, effect downloads, Google Play purchases, and analytics on Android."
+>
+  <article class="page-hero reading legal">
+    <header>
+      <h1>HaloVibe Privacy Policy</h1>
+      <p class="meta">
+        Developer: Flow Motion<br />
+        Last updated: <time datetime="2026-11-29">November 29, 2026</time>
+      </p>
+    </header>
+
+    <div class="notice">
+      HaloVibe provides edge lighting and always-on clocks for Android. You can use it without creating a HaloVibe account.
+      Notification contents and audio used for visual effects are processed on your device.
+    </div>
+
+    <h2>Notifications and media controls</h2>
+    <p>
+      If you grant Android notification access, HaloVibe receives notifications while the app is in the background.
+      It uses details such as the source app, icon, time, and notification type to decide when to show a lock-screen effect
+      and which icons or counts to display. Notification previews are off by default. If you turn them on, HaloVibe can
+      briefly show a line from a notification marked public by Android and permitted by your settings. The preview
+      text stays in temporary memory on your device.
+    </p>
+    <p>
+      The same access lets HaloVibe read active media information, such as song title, artist, and playback progress,
+      and send play, pause, or skip commands to your player when you use the on-screen controls. Media information stays
+      on your device.
+    </p>
+
+    <h2>Optional audio spectrum and device access</h2>
+    <p>
+      If you enable the live audio spectrum, Android asks for the microphone permission so that HaloVibe can read
+      frequency levels from the device’s audio output while the effect is displayed. HaloVibe uses those levels to
+      animate the effect and does not use them to record, store, or upload audio. You can turn off the live spectrum
+      or revoke the permission in Android settings.
+    </p>
+    <p>
+      HaloVibe uses the apps visible to it through Android to let you choose notification sources and set effects for
+      individual apps. Your choices and other settings are stored on your device. Display-over-other-apps access lets
+      HaloVibe show its own effects on the lock screen. When the corresponding features are enabled, it can also use
+      device sensors and battery status to adjust brightness or pause effects, and Android's alarms and reminders
+      access to time repeat reminders.
+    </p>
+
+    <h2>Effect downloads</h2>
+    <p>
+      HaloVibe uses HTTPS to check the online gallery and download effect and clock-face packs.
+      <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> hosts and delivers the gallery files.
+      It receives standard request information, such as your IP address and the requested file, to deliver the
+      content and operate the service. Downloaded packs are stored on your device for offline use. Gallery requests
+      do not include notification contents, audio, or your list of apps.
+    </p>
+
+    <h2>Google Play purchases</h2>
+    <p>
+      Google Play processes Pro purchases and manages your payment details. HaloVibe uses purchase records from Google
+      Play, including product IDs, purchase status, and signed purchase information, to verify and restore access.
+      Verified records are cached in private app storage so that unlocked effects can also work offline. Flow Motion
+      does not receive your payment card details through HaloVibe.
+    </p>
+
+    <h2>Google Analytics for Firebase</h2>
+    <p>
+      HaloVibe uses Google Analytics for Firebase, provided by Google, to understand
+      app use and improve how people find and purchase Pro. Google may receive an app-instance identifier, device and
+      Android version, app version, approximate region inferred from the network connection, and events such as app
+      launches and sessions.
+    </p>
+    <p>
+      Pro analytics events describe which entry you used, the plan or product selected, your entitlement category, and
+      the checkout stage or outcome. Google Analytics may also measure Google Play purchases. HaloVibe keeps
+      notification contents, media titles, audio, app lists, support emails, and signed purchase receipts out of its
+      custom analytics events. Advertising ID collection is disabled, and HaloVibe does not show ads or use these
+      events for personalized advertising.
+    </p>
+    <ul>
+      <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+      <li><a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a></li>
+    </ul>
+
+    <h2>Support and privacy requests</h2>
+    <p>
+      If you use HaloVibe’s feedback option, it opens a draft in your email app with your device model, Android version,
+      and HaloVibe version. You decide whether to edit and send it. If you send a message, we receive your email address
+      and the information you choose to include. We use it to respond and troubleshoot. Please leave private
+      notifications and other unnecessary personal information out of screenshots or attachments.
+    </p>
+    <p>
+      For questions about privacy, or to request access to or deletion of information we can identify and verify,
+      contact Flow Motion at <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+
+    <h2>Security, retention, and your choices</h2>
+    <ul>
+      <li>
+        Revoke notification or microphone access in Android settings, or disable notification previews in HaloVibe.
+        Local settings, downloaded packs, and the purchase cache remain until removed in the app where available,
+        or until you clear app storage or uninstall HaloVibe.
+      </li>
+      <li>
+        User- and event-level analytics data is subject to the retention settings of our Google Analytics property.
+        Aggregated reports can be kept separately. Clearing app storage removes local information. Previously
+        transmitted analytics and purchase history held by Google are handled separately.
+      </li>
+      <li>
+        We keep support emails while we need them to respond, follow up, or meet record-keeping requirements.
+        To ask for deletion of a support conversation, contact the address above.
+      </li>
+    </ul>
+    <p>
+      HaloVibe uses Android's private app storage for settings and local purchase records, and network connections
+      to the production gallery and Firebase are encrypted in transit.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      We update this page and its date when our data practices change.
+    </p>
+  </article>
+</BaseLayout>
