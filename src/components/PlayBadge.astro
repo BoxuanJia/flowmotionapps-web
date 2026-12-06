@@ -1,8 +1,19 @@
 ---
 interface Props {
-  product: { name: string; play: string; availableOnPlay?: boolean };
+  product: { name: string; play: string; availableOnPlay: boolean };
+  eager?: boolean;
 }
 
-const { product } = Astro.props;
+const { product, eager = false } = Astro.props;
 ---
-{product.availableOnPlay !== false ? <a class="play-badge" href={product.play}><img src="/google-play-badge.png" width="646" height="250" alt={`Get ${product.name} on Google Play`} loading="lazy" /></a> : <span class="small" role="status">Temporarily unavailable on Google Play</span>}
+{product.availableOnPlay ? (
+  <a class="play-badge" href={product.play}>
+    <img src="/google-play-badge.png" width="646" height="250" alt={`Get ${product.name} on Google Play`} loading={eager ? 'eager' : 'lazy'} />
+  </a>
+) : (
+  <p class="store-status">Currently unavailable on Google Play</p>
+)}
+
+<style>
+  .store-status { margin: 0; font-size: 13px; color: inherit; }
+</style>

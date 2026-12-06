@@ -16,5 +16,25 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 </head><body><a class="skip" href="#main">Skip to content</a><div class="shell">
 <header class="site-header"><a class="brand" href="/" aria-label="Flow Motion home"><span class="brand-symbol" aria-hidden="true"><img src="/brand-logo.webp" width="300" height="300" alt="" /></span> Flow Motion</a><nav aria-label="Main navigation"><a href="/apps/" aria-current={Astro.url.pathname === '/apps/' ? 'page' : undefined}>Apps</a><a href="/support/" aria-current={Astro.url.pathname === '/support/' ? 'page' : undefined}>Support</a></nav></header>
 <main id="main"><slot /></main>
-<footer class="site-footer"><div class="footer-grid"><div><div class="footer-brand"><span class="brand-symbol" aria-hidden="true"><img src="/brand-logo.webp" width="300" height="300" alt="" loading="lazy" /></span><strong>Flow Motion</strong></div><p>Thoughtful Android apps,<br />made with care.</p></div><div><strong>Explore</strong><a href={app.url}>{app.name}</a><a href={app.play}>Video Wallpaper on Google Play ↗</a><a href={halovibe.url}>{halovibe.name}</a>{halovibe.availableOnPlay && <a href={halovibe.play}>HaloVibe on Google Play ↗</a>}</div><div><strong>Here to help</strong><a href="/support/">Help &amp; Support</a><a href="/privacy/">Privacy Policy</a></div></div><div class="footer-bottom"><span>© {new Date().getFullYear()} Flow Motion</span><span>Made with care. Built to flow.</span></div></footer>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><span class="brand-symbol" aria-hidden="true"><img src="/brand-logo.webp" width="300" height="300" alt="" loading="lazy" /></span><strong>Flow Motion</strong></div>
+      <p>Thoughtful Android apps,<br />made with care.</p>
+    </div>
+    <div>
+      <strong>Explore</strong>
+      <a href={app.url}>{app.name}</a>
+      {app.availableOnPlay && <a href={app.play}>Video Wallpaper on Google Play ↗</a>}
+      <a href={halovibe.url}>{halovibe.name}</a>
+      {halovibe.availableOnPlay && <a href={halovibe.play}>HaloVibe on Google Play ↗</a>}
+    </div>
+    <div>
+      <strong>Here to help</strong>
+      <a href="/support/">Help &amp; Support</a>
+      <a href="/privacy/">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© {new Date().getFullYear()} Flow Motion</span><span>Made with care. Built to flow.</span></div>
+</footer>
 </div></body></html>

@@ -4,7 +4,11 @@ import AppShowcase from '../../components/AppShowcase.astro';
 import { halovibe } from '../../data/halovibe';
 import { app } from '../../data/site';
 ---
-<BaseLayout title="Our Apps | Flow Motion" description="Explore HaloVibe and Video Live Wallpaper Maker, two Android apps for making your screen your own.">
-<section class="page-hero"><p class="eyebrow">THE FLOW MOTION COLLECTION</p><h1>Made for your everyday.</h1><p class="intro">Focused Android apps that make a little room for you.</p></section><AppShowcase product={app} screenshots={app.screenshots} storeNote="Available on Google Play. Offers in-app purchases.">Make your<br />screen yours.</AppShowcase>
-  <AppShowcase product={halovibe} screenshots={halovibe.features}>Bring your lock screen to life.</AppShowcase>
+<BaseLayout title="Android Personalization Apps | Flow Motion" description="Compare Flow Motion's Android apps for making video wallpapers, customizing always-on clocks and lighting the screen edge for notifications.">
+  <section class="page-hero">
+    <h1>Our Android apps</h1>
+    <p class="intro">Make a live wallpaper from your own video, or add a clock and notification lighting to your lock screen.</p>
+  </section>
+  <AppShowcase id="video-wallpaper-app" theme="wallpaper" product={app} screenshots={app.screenshots} storeNote="Offers in-app purchases." />
+  <AppShowcase id="halovibe-app" theme="halo" product={halovibe} screenshots={halovibe.features} />
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { halovibe } from '../../data/halovibe';
 import { app, site } from '../../data/site';
 ---
 <BaseLayout title="App Help & Support | Flow Motion" description="Get help with Video Live Wallpaper Maker and HaloVibe, including setup, Android permissions, compatibility and contacting Flow Motion.">
@@ -11,7 +12,7 @@ import { app, site } from '../../data/site';
 <details><summary>How do I change the video framing?</summary><p>Open the video’s edit control and choose Crop. Pinch to zoom and drag to reposition, then save your changes. Feature access is indicated in the app.</p></details>
 <details><summary>How does the app access my video?</summary><p>You choose a video using the Android system file picker. According to the app’s privacy policy, selected videos are processed locally and are not uploaded to a Flow Motion server. Read the <a href={app.privacy}>full privacy policy</a> for details about file access and analytics.</p></details>
 <h2 id="halovibe">HaloVibe</h2>
-<p>HaloVibe is temporarily unavailable on Google Play. The guidance below is for users who already have the app.</p>
+{!halovibe.availableOnPlay && <p>HaloVibe is currently unavailable on Google Play. If you already have it, you can use the setup guidance below.</p>}
 <h3>Getting started</h3>
 <ol><li>Open HaloVibe and follow its setup prompts for the features you want to use.</li><li>Choose and preview a clock face or lighting effect, then apply it. Online gallery downloads require an internet connection.</li><li>For notification effects, enable notification access and choose the apps you want to trigger them.</li></ol>
 <details><summary>Which permissions do I need?</summary><p>Display-over-other-apps access is used to show effects. Notification access supports notification effects and media controls. Live audio spectrum requires microphone permission; effects without audio response do not need that feature. Additional access, such as alarms and reminders, is used by the corresponding optional features. See the <a href="/apps/halovibe/privacy/">HaloVibe privacy policy</a> for details.</p></details>

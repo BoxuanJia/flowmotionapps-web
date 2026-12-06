@@ -1,37 +1,49 @@
 ---
 import { Image } from 'astro:assets';
+import PlayBadge from '../../../components/PlayBadge.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { halovibe } from '../../../data/halovibe';
 import { site } from '../../../data/site';
-const schema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${site.url}${halovibe.url}#app`, name: halovibe.name, description: halovibe.description, operatingSystem: 'Android', applicationCategory: 'Personalization', url: `${site.url}${halovibe.url}`, publisher: { '@type': 'Organization', '@id': `${site.url}/#organization`, name: 'Flow Motion', url: site.url }, ...(halovibe.availableOnPlay ? { downloadUrl: halovibe.play } : {}) };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  '@id': `${site.url}${halovibe.url}#app`,
+  name: halovibe.name,
+  description: halovibe.description,
+  operatingSystem: 'Android',
+  applicationCategory: 'UtilitiesApplication',
+  url: `${site.url}${halovibe.url}`,
+  publisher: { '@id': `${site.url}/#organization`, '@type': 'Organization', name: 'Flow Motion', url: site.url },
+  ...(halovibe.availableOnPlay ? { downloadUrl: halovibe.play } : {}),
+};
 
 const [clock, music, edge] = halovibe.features;
 ---
 
-<BaseLayout title="HaloVibe for Android | Flow Motion" description={halovibe.description} schema={schema}>
+<BaseLayout title="HaloVibe: Always-on clocks and edge lighting for Android" description={halovibe.description} schema={schema}>
   <section class="halo-hero" aria-labelledby="halovibe-title">
     <div class="hero-copy">
       <div class="halo-identity">
         <Image src={halovibe.icon} width={58} height={58} densities={[1, 2]} format="webp" alt="" />
-        <div><h1 id="halovibe-title">HaloVibe</h1><p>Android lock screen personalization</p></div>
+        <p>HaloVibe for Android</p>
       </div>
-      <p class="halo-headline">Give your lock screen <em>a glow of its own.</em></p>
+      <h1 class="halo-headline" id="halovibe-title">Always-on clocks <em>&amp; edge lighting.</em></h1>
       <p class="hero-description">Set an always-on clock, light up the edges for notifications, or see your music move across the screen.</p>
       <div class="hero-actions">
-        {halovibe.availableOnPlay ? <a class="hero-button" href={halovibe.play}>View on Google Play <span aria-hidden="true">↗</span></a> : <p class="availability">Temporarily unavailable on Google Play.</p>}
-        <a class="feature-link" href="#halovibe-features">Explore features <span aria-hidden="true">↓</span></a>
+        <PlayBadge product={halovibe} eager />
+        <a class="feature-link" href="#halovibe-features">Explore HaloVibe features <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="halo-visual" aria-hidden="true">
       <div class="orbit"></div>
       <div class="device device-edge"><Image src={edge.image} width={400} format="webp" alt="" fetchpriority="low" /></div>
       <div class="device device-music"><Image src={music.image} width={400} format="webp" alt="" fetchpriority="low" /></div>
-      <div class="device device-clock"><Image src={clock.image} width={550} format="webp" alt="" fetchpriority="high" /></div>
+      <div class="device device-clock"><Image src={clock.image} width={550} widths={[300, 550, 770]} sizes="(max-width: 700px) clamp(182px, 57vw, 265px), clamp(205px, 28vw, 385px)" format="webp" alt="" loading="eager" fetchpriority="high" /></div>
     </div>
   </section>
 
   <section class="halo-features" id="halovibe-features" aria-labelledby="halo-feature-title">
-    <h2 id="halo-feature-title">Make the lock screen yours.</h2>
+    <h2 id="halo-feature-title">HaloVibe features</h2>
     <div class="feature-grid">
       {halovibe.features.map((feature) => (
         <figure class="feature">
@@ -89,40 +101,25 @@ const [clock, music, edge] = halovibe.features;
 
   .halo-identity { display: flex; align-items: center; gap: 13px; }
   .halo-identity img { border: 1px solid #f4dbff38; border-radius: 15px; flex: 0 0 58px; }
-  .halo-identity h1 { color: #fff5f5; font-size: 24px; font-weight: 650; letter-spacing: -.035em; }
-  .halo-identity p { color: #d4c8df; margin: 3px 0 0; font-size: 12px; }
+  .halo-identity p { color: #fff5f5; font-size: 19px; font-weight: 650; margin: 0; }
 
   .halo-headline {
     color: #fff6f4;
-    max-width: 10ch;
+    max-width: 13ch;
     margin: 33px 0 24px;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(43px, 5.25vw, 75px);
+    font-size: clamp(43px, 5.1vw, 70px);
+    font-weight: 400;
     line-height: 1.02;
     letter-spacing: -.058em;
   }
 
   .halo-headline em { color: #ffd1ac; }
   .hero-description { color: #e6d8e9; max-width: 33ch; margin: 0 0 30px; font-size: 16px; }
-  .availability { color: #e6d8e9; font-size: 14px; margin: 0; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
   .feature-link { color: #fcf2ee; font-size: 14px; font-weight: 650; }
   .feature-link:hover { color: #ffd1ac; }
   .feature-link:focus-visible { outline-color: #ffdaae; }
-  .hero-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    background: #f7ddcd;
-    color: #2e1b36;
-    font-size: 14px;
-    font-weight: 650;
-    text-decoration: none;
-  }
-  .hero-button:hover { color: #2e1b36; background: #fff1e8; }
-  .hero-button:focus-visible { outline-color: #ffdaae; }
 
   .halo-visual { position: relative; min-height: 600px; }
   .orbit {
