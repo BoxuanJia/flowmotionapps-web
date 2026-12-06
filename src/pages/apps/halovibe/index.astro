@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { halovibe } from '../../../data/halovibe';
+
+const [clock, music, edge] = halovibe.features;
+---
+
+<BaseLayout title="HaloVibe for Android | Flow Motion" description={halovibe.description}>
+  <section class="halo-hero" aria-labelledby="halovibe-title">
+    <div class="hero-copy">
+      <div class="halo-identity">
+        <Image src={halovibe.icon} width={58} height={58} densities={[1, 2]} format="webp" alt="" />
+        <div><h1 id="halovibe-title">HaloVibe</h1><p>Android lock screen personalization</p></div>
+      </div>
+      <p class="halo-headline">Give your lock screen <em>a glow of its own.</em></p>
+      <p class="hero-description">Set an always-on clock, light up the edges for notifications, or see your music move across the screen.</p>
+      <a class="hero-button" href="#halovibe-features">Explore the features <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="halo-visual" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="device device-edge"><Image src={edge.image} width={400} format="webp" alt="" fetchpriority="low" /></div>
+      <div class="device device-music"><Image src={music.image} width={400} format="webp" alt="" fetchpriority="low" /></div>
+      <div class="device device-clock"><Image src={clock.image} width={550} format="webp" alt="" fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <section class="halo-features" id="halovibe-features" aria-labelledby="halo-feature-title">
+    <h2 id="halo-feature-title">Make the lock screen yours.</h2>
+    <div class="feature-grid">
+      {halovibe.features.map((feature) => (
+        <figure class="feature">
+          <Image src={feature.image} width={560} widths={[240, 320, 480, 560]} sizes="(max-width: 700px) 46vw, 250px" format="webp" alt={feature.alt} loading="lazy" />
+          <figcaption>
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="halo-help" aria-labelledby="halo-help-title">
+    <div>
+      <h2 id="halo-help-title">Support &amp; privacy</h2>
+      <p>Find help and see how HaloVibe uses Android permissions.</p>
+    </div>
+    <div class="help-links">
+      <a href="/support/">Contact support <span aria-hidden="true">↗</span></a>
+      <a href={halovibe.privacy}>HaloVibe privacy policy <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .halo-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, .91fr) minmax(0, 1fr);
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 600px;
+    border-radius: 28px;
+    color: #fcf2ee;
+    background:
+      radial-gradient(ellipse at 92% 94%, #583153 0%, transparent 52%),
+      radial-gradient(ellipse at 71% 37%, #362258 0%, transparent 60%),
+      #121124;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: 50px 0 54px clamp(32px, 5vw, 66px);
+  }
+
+  .halo-identity { display: flex; align-items: center; gap: 13px; }
+  .halo-identity img { border: 1px solid #f4dbff38; border-radius: 15px; flex: 0 0 58px; }
+  .halo-identity h1 { color: #fff5f5; font-size: 24px; font-weight: 650; letter-spacing: -.035em; }
+  .halo-identity p { color: #d4c8df; margin: 3px 0 0; font-size: 12px; }
+
+  .halo-headline {
+    color: #fff6f4;
+    max-width: 10ch;
+    margin: 33px 0 24px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(43px, 5.25vw, 75px);
+    line-height: 1.02;
+    letter-spacing: -.058em;
+  }
+
+  .halo-headline em { color: #ffd1ac; }
+  .hero-description { color: #e6d8e9; max-width: 33ch; margin: 0 0 30px; font-size: 16px; }
+  .hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #f7ddcd;
+    color: #2e1b36;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .hero-button:hover { color: #2e1b36; background: #fff1e8; }
+  .hero-button:focus-visible { outline-color: #ffdaae; }
+
+  .halo-visual { position: relative; min-height: 600px; }
+  .orbit {
+    position: absolute;
+    inset: 19% 2% 17% -15%;
+    transform: rotate(-26deg);
+    border: 1px solid #ffd4a94a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 27px #e4b7fa21, 0 0 0 57px #d1a9ff0f;
+  }
+  .device {
+    position: absolute;
+    top: 50%;
+    width: clamp(126px, 17vw, 235px);
+    aspect-ratio: 660 / 1430;
+    overflow: hidden;
+    border-radius: 12% / 5.55%;
+    background: #080810;
+    box-shadow: 0 23px 42px #070511a6, 0 0 1px 1px #f4d7fb38;
+  }
+  .device img {
+    position: absolute;
+    max-width: none;
+    width: 163.636%;
+    height: auto;
+    left: -31.97%;
+    top: -27.83%;
+  }
+  .device-edge { left: 3%; transform: translateY(-41%) rotate(-12deg) scale(.78); }
+  .device-music { right: 8%; transform: translateY(-52%) rotate(11deg) scale(.82); }
+  .device-clock { left: 48%; transform: translate(-50%, -50%); }
+
+  .halo-features { padding: 67px 0 62px; }
+  .halo-features h2 { margin-bottom: 25px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .feature { margin: 0; }
+  .feature img { display: block; width: 100%; height: auto; border-radius: 16px; background: #17132b; }
+  .feature h3 { margin: 14px 0 5px; font-size: 17px; letter-spacing: -.02em; }
+  .feature p { color: #53617a; font-size: 14px; margin: 0; }
+
+  .halo-help {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 27px 32px;
+    background: #eeeaf6;
+    border-radius: 18px;
+  }
+  .halo-help h2 { margin: 0 0 6px; font-size: 25px; }
+  .halo-help p { color: #53617a; margin: 0; font-size: 14px; }
+  .help-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; font-weight: 650; }
+
+  @media (max-width: 900px) {
+    .halo-hero, .halo-visual { min-height: 510px; }
+    .device { width: clamp(126px, 20vw, 190px); }
+    .device-music { right: 5%; }
+    .device-edge { left: 0; }
+  }
+
+  @media (max-width: 700px) {
+    .halo-hero { grid-template-columns: 1fr; border-radius: 20px; }
+    .hero-copy { padding: 28px 24px 3px; }
+    .halo-headline { max-width: 13ch; font-size: clamp(40px, 8.7vw, 56px); margin: 24px 0 16px; }
+    .hero-description { margin-bottom: 19px; font-size: 15px; }
+    .halo-visual { min-height: clamp(321px, 80vw, 420px); }
+    .device { width: clamp(111px, 35vw, 162px); }
+    .device-clock { left: 50%; }
+    .device-edge { left: 5%; }
+    .device-music { right: 5%; }
+    .orbit { inset: 16% 3% 18% 2%; }
+    .halo-features { padding: 44px 0; }
+    .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .feature img { border-radius: 11px; }
+    .feature h3 { margin: 10px 0 4px; font-size: 16px; }
+    .feature p { font-size: 13px; }
+    .halo-help { display: block; padding: 22px; }
+    .help-links { gap: 9px 16px; margin-top: 12px; }
+  }
+
+  @media (max-width: 365px) {
+    .hero-copy { padding-inline: 18px; }
+    .halo-headline { font-size: 36px; }
+    .device-edge { left: 0; }
+    .device-music { right: 0; }
+  }
+</style>

@@ -27,7 +27,7 @@
 
 共用产品信息和联系邮箱在 src/data/site.ts，样式在 src/styles/global.css。
 
-首页、Apps、Video Wallpaper、Support、Privacy 和独立政策页已实现。Edge Lighting 暂缓。
+首页与 Apps 页提供 HaloVibe 和 Video Live Wallpaper Maker 的介绍入口。HaloVibe 介绍页在 `/apps/halovibe/`，展示 Google Play 套图并链接独立隐私政策。
 
 生产预览：`npm run preview -- --host 127.0.0.1 --port 4322`。
 停止生产预览：`npm run astro -- preview stop`。
