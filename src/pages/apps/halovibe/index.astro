@@ -15,7 +15,10 @@ const [clock, music, edge] = halovibe.features;
       </div>
       <p class="halo-headline">Give your lock screen <em>a glow of its own.</em></p>
       <p class="hero-description">Set an always-on clock, light up the edges for notifications, or see your music move across the screen.</p>
-      <a class="hero-button" href="#halovibe-features">Explore the features <span aria-hidden="true">↓</span></a>
+      <div class="hero-actions">
+        <a class="hero-button" href={halovibe.play}>View on Google Play <span aria-hidden="true">↗</span></a>
+        <a class="feature-link" href="#halovibe-features">Explore features <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
     <div class="halo-visual" aria-hidden="true">
       <div class="orbit"></div>
@@ -92,6 +95,10 @@ const [clock, music, edge] = halovibe.features;
 
   .halo-headline em { color: #ffd1ac; }
   .hero-description { color: #e6d8e9; max-width: 33ch; margin: 0 0 30px; font-size: 16px; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .feature-link { color: #fcf2ee; font-size: 14px; font-weight: 650; }
+  .feature-link:hover { color: #ffd1ac; }
+  .feature-link:focus-visible { outline-color: #ffdaae; }
   .hero-button {
     display: inline-flex;
     align-items: center;

@@ -9,6 +9,7 @@ export const halovibe = {
   name: 'HaloVibe',
   url: '/apps/halovibe/',
   privacy: '/apps/halovibe/privacy/',
+  play: 'https://play.google.com/store/apps/details?id=com.yiflow.edgelighting',
   description: 'Always-on clock faces, notification edge lighting and music visualizers for your Android lock screen.',
   icon,
   featureGraphic,
