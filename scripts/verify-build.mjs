@@ -31,5 +31,5 @@ assert(readFileSync('dist/404.html','utf8').includes('noindex, follow'));
 // Hash of the user-approved policy body, including the approximate location addition.
 const migrated=readFileSync('src/pages/apps/video-wallpaper/privacy/index.astro','utf8');
 const body=migrated.match(/<div class="page-hero reading legal">([\s\S]*?)<\/div><\/BaseLayout>/)[1];
-assert.equal(createHash('sha256').update(body).digest('hex'), 'c68175f9012b241f7a665e530c77a6c9a2905853a3857fd14d975f4bfab6d1f8', 'Approved privacy body preserved');
+assert.equal(createHash('sha256').update(body.replace(/\r\n/g, '\n')).digest('hex'), 'c68175f9012b241f7a665e530c77a6c9a2905853a3857fd14d975f4bfab6d1f8', 'Approved privacy body preserved');
 console.log(`PASS: ${routes.length} routes; ${links} local link/resource references; unique metadata; JSON-LD; sitemap; image attributes; 404 noindex; approved privacy body.`);
