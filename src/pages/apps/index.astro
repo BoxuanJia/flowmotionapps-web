@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppShowcase from '../../components/AppShowcase.astro';
-import HaloVibeCard from '../../components/HaloVibeCard.astro';
+import { halovibe } from '../../data/halovibe';
+import { app } from '../../data/site';
 ---
 <BaseLayout title="Our Apps | Flow Motion" description="Explore HaloVibe and Video Live Wallpaper Maker, two Android apps for making your screen your own.">
-<section class="page-hero"><p class="eyebrow">THE FLOW MOTION COLLECTION</p><h1>Made for your everyday.</h1><p class="intro">Focused Android apps that make a little room for you.</p></section><AppShowcase /><HaloVibeCard />
+<section class="page-hero"><p class="eyebrow">THE FLOW MOTION COLLECTION</p><h1>Made for your everyday.</h1><p class="intro">Focused Android apps that make a little room for you.</p></section><AppShowcase product={app} screenshots={app.screenshots} storeNote="Available on Google Play. Offers in-app purchases.">Make your<br />screen yours.</AppShowcase>
+  <AppShowcase product={halovibe} screenshots={halovibe.features}>Bring your lock screen to life.</AppShowcase>
 </BaseLayout>

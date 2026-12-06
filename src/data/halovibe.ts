@@ -1,5 +1,4 @@
 import icon from '../assets/halovibe/icon.png';
-import featureGraphic from '../assets/halovibe/00-feature-graphic.png';
 import clock from '../assets/halovibe/01-always-on-clock-faces.png';
 import music from '../assets/halovibe/02-spectrum-and-player.png';
 import edge from '../assets/halovibe/03-dot-matrix-edge-lighting.png';
@@ -7,12 +6,12 @@ import editor from '../assets/halovibe/04-clock-face-customization.png';
 
 export const halovibe = {
   name: 'HaloVibe',
+  availableOnPlay: false,
   url: '/apps/halovibe/',
   privacy: '/apps/halovibe/privacy/',
   play: 'https://play.google.com/store/apps/details?id=com.yiflow.edgelighting',
   description: 'Always-on clock faces, notification edge lighting and music visualizers for your Android lock screen.',
   icon,
-  featureGraphic,
   features: [
     {
       title: 'Always-on clock faces',

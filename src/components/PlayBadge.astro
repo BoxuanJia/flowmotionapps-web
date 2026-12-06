@@ -1,4 +1,8 @@
 ---
-import { app } from '../data/site';
+interface Props {
+  product: { name: string; play: string; availableOnPlay?: boolean };
+}
+
+const { product } = Astro.props;
 ---
-<a class="play-badge" href={app.play}><img src="/google-play-badge.png" width="646" height="250" alt="Get Video Live Wallpaper Maker on Google Play" loading="lazy" /></a>
+{product.availableOnPlay !== false ? <a class="play-badge" href={product.play}><img src="/google-play-badge.png" width="646" height="250" alt={`Get ${product.name} on Google Play`} loading="lazy" /></a> : <span class="small" role="status">Temporarily unavailable on Google Play</span>}

@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppShowcase from '../components/AppShowcase.astro';
-import HaloVibeCard from '../components/HaloVibeCard.astro';
-import { organization } from '../data/site';
+import { halovibe } from '../data/halovibe';
+import { app, organization } from '../data/site';
 ---
 <BaseLayout title="Flow Motion | Android Apps Made with Care" description="Explore HaloVibe for lock screen personalization and Video Live Wallpaper Maker for turning your videos into Android wallpapers." schema={organization}>
 <section class="hero"><p class="eyebrow">FLOW MOTION APPS</p><h1>A little more ease.<br /><span>A little more flow.</span></h1><p class="intro">Thoughtful Android apps for the everyday.<br />Simple experiences, made with care.</p><a class="button" href="#apps">Explore our apps <span aria-hidden="true">↓</span></a></section>
-<section class="section" id="apps" aria-label="Our apps"><p class="eyebrow">OUR APPS</p><AppShowcase /><HaloVibeCard /></section>
+<section class="section" id="apps" aria-label="Our apps"><p class="eyebrow">OUR APPS</p><AppShowcase product={app} screenshots={app.screenshots} storeNote="Available on Google Play. Offers in-app purchases.">Make your<br />screen yours.</AppShowcase>
+  <AppShowcase product={halovibe} screenshots={halovibe.features}>Bring your lock screen to life.</AppShowcase></section>
 <section class="section"><div class="section-head"><p class="eyebrow">WHY FLOW MOTION</p><h2>Small details.<br />Everyday difference.</h2></div><div class="values"><div><h3>Simple by design</h3><p>Focused apps without unnecessary complexity.</p></div><div><h3>Made for Android</h3><p>Experiences designed around how Android actually works.</p></div><div><h3>Built with care</h3><p>Thoughtful details, clear controls, and continuous improvements.</p></div></div></section>
-<section class="section support-callout"><div><h2>Need a hand?</h2><p>Get help setting a live wallpaper, understand device compatibility, or reach out to Flow Motion.</p></div><a class="button" href="/support/">Visit Support →</a></section>
+<section class="section support-callout"><div><h2>Need a hand?</h2><p>Get help with video wallpapers, HaloVibe lock-screen effects and Android permissions, or reach out to Flow Motion.</p></div><a class="button" href="/support/">Visit Support →</a></section>
 </BaseLayout>
