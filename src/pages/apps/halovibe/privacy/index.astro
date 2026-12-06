@@ -11,7 +11,7 @@ import { site } from '../../../../data/site';
       <h1>HaloVibe Privacy Policy</h1>
       <p class="meta">
         Developer: Flow Motion<br />
-        Last updated: <time datetime="2026-11-29">November 29, 2026</time>
+        Last updated: <time datetime="2026-12-06">December 6, 2026</time>
       </p>
     </header>
 
@@ -31,15 +31,17 @@ import { site } from '../../../../data/site';
     <p>
       The same access lets HaloVibe read active media information, such as song title, artist, and playback progress,
       and send play, pause, or skip commands to your player when you use the on-screen controls. Media information stays
-      on your device.
+      on your device. Clock faces use the display information HaloVibe provides locally, including the preview line
+      if you enable it. Downloaded clock-face scripts run in an interpreter with no network access or direct access
+      to Android APIs.
     </p>
 
     <h2>Optional audio spectrum and device access</h2>
     <p>
       If you enable the live audio spectrum, Android asks for the microphone permission so that HaloVibe can read
       frequency levels from the device’s audio output while the effect is displayed. HaloVibe uses those levels to
-      animate the effect and does not use them to record, store, or upload audio. You can turn off the live spectrum
-      or revoke the permission in Android settings.
+      animate the effect. Processing stays on your device, and HaloVibe does not record, store, or upload audio.
+      You can choose an effect without audio response or revoke microphone access in Android settings.
     </p>
     <p>
       HaloVibe uses the apps visible to it through Android to let you choose notification sources and set effects for
@@ -68,10 +70,15 @@ import { site } from '../../../../data/site';
 
     <h2>Google Analytics for Firebase</h2>
     <p>
-      HaloVibe uses Google Analytics for Firebase, provided by Google, to understand
-      app use and improve how people find and purchase Pro. Google may receive an app-instance identifier, device and
-      Android version, app version, approximate region inferred from the network connection, and events such as app
-      launches and sessions.
+      HaloVibe uses Google Analytics for Firebase, provided by Google, to understand how people set up and use
+      lock-screen effects and how they discover and purchase Pro. Google may receive an app-instance identifier,
+      device and Android version, app version, approximate region inferred from the network connection, and events
+      such as app launches and sessions.
+    </p>
+    <p>
+      Usage events record when you complete setup, when HaloVibe first renders a lock-screen effect, and when you
+      preview, download, or apply an effect or clock face. These events can include the display mode, the design's
+      identifier and type, where you opened it in the app, and whether its download succeeded or failed.
     </p>
     <p>
       Pro analytics events describe which entry you used, the plan or product selected, your entitlement category, and
