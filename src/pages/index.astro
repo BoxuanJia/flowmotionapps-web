@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import AppShowcase from '../components/AppShowcase.astro';
-import PlayBadge from '../components/PlayBadge.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { halovibe } from '../data/halovibe';
 import { app, organization } from '../data/site';
@@ -22,10 +21,6 @@ const featuredApps = [
       <p class="eyebrow">FLOW MOTION APPS</p>
       <h1 id="home-title">Make Android <span>feel like yours.</span></h1>
       <p class="intro">Set a favorite video as your wallpaper or personalize your lock screen with always-on clocks and notification lighting.</p>
-      <div class="hero-store">
-        <PlayBadge product={app} eager />
-        <p class="small">For {app.name}</p>
-      </div>
     </div>
 
     <nav class="app-shortcuts" aria-label="Explore Flow Motion apps">
@@ -40,7 +35,7 @@ const featuredApps = [
   </section>
 
   <section class="section home-apps" id="apps" aria-label="Our Android apps">
-    <AppShowcase id="video-wallpaper-app" theme="wallpaper" product={app} screenshots={app.screenshots} storeNote="Offers in-app purchases." />
+    <AppShowcase id="video-wallpaper-app" theme="wallpaper" product={app} screenshots={app.screenshots} />
     <AppShowcase id="halovibe-app" theme="halo" product={halovibe} screenshots={halovibe.features} />
   </section>
 
@@ -64,9 +59,7 @@ const featuredApps = [
   .home-hero .eyebrow { margin-bottom: 14px; }
   .home-hero h1 { font-size: clamp(43px, 5.8vw, 77px); }
   .home-hero h1 span { display: block; }
-  .home-hero .intro { max-width: 43ch; margin: 18px 0 16px; }
-  .hero-store { display: flex; align-items: center; flex-wrap: wrap; column-gap: 13px; }
-  .hero-store .small { margin: 0; max-width: 20ch; line-height: 1.4; }
+  .home-hero .intro { max-width: 43ch; margin: 18px 0 0; }
   .app-shortcuts { display: grid; gap: 12px; }
   .app-shortcut {
     display: grid;
@@ -90,8 +83,7 @@ const featuredApps = [
   .home-apps { padding-top: 28px; }
   @media (max-width: 760px) {
     .home-hero { grid-template-columns: 1fr; padding: 20px 0 29px; }
-    .home-hero .intro { font-size: 16px; margin: 13px 0 10px; }
-    .hero-store .small { max-width: none; }
+    .home-hero .intro { font-size: 16px; margin: 13px 0 0; }
     .home-apps { padding-top: 20px; }
     .app-shortcut { min-height: 76px; padding: 11px 13px; gap: 10px; }
     .app-shortcut img { width: 43px; height: 43px; }

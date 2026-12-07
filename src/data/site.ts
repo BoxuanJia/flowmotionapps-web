@@ -7,7 +7,7 @@ import loop from '../assets/video-wallpaper/5.jpg';
 import result from '../assets/video-wallpaper/6.jpg';
 export const site = { url: 'https://flowmotionapps.com', email: 'jufengdongman@gmail.com' };
 export const app = {
- name: 'Video Live Wallpaper Maker', availableOnPlay: true, url: '/video-wallpaper/', play: 'https://play.google.com/store/apps/details?id=com.yiflow.videowallpaper', privacy: '/apps/video-wallpaper/privacy/', icon,
+ name: 'Video Live Wallpaper Maker', availableOnPlay: true, offersInAppPurchases: true, url: '/video-wallpaper/', play: 'https://play.google.com/store/apps/details?id=com.yiflow.videowallpaper', privacy: '/apps/video-wallpaper/privacy/', icon,
  description: 'Turn your own videos into live wallpapers on Android. Preview, crop, scale and position your video before applying it to your screen.',
  screenshots: [
  { image: add, title: 'Start with your video', alt: 'Video Wallpaper showing a selected MP4 video and Set as Wallpaper control.' },
