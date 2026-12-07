@@ -6,7 +6,7 @@ import editor from '../assets/halovibe/04-clock-face-customization.png';
 
 export const halovibe = {
   name: 'HaloVibe',
-  availableOnPlay: false,
+  availableOnPlay: true,
   url: '/apps/halovibe/',
   privacy: '/apps/halovibe/privacy/',
   play: 'https://play.google.com/store/apps/details?id=com.yiflow.edgelighting',
