@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import policy from '../../../../data/life-on-a-receipt-privacy.json';
+import { site } from '../../../../data/site';
+---
+<BaseLayout
+  title="Life on a Receipt Privacy Policy | Flow Motion"
+  description="Learn how Life on a Receipt handles your photos, videos, Health Connect data and optional diagnostics, and how to delete saved receipts."
+>
+  <article class="page-hero reading legal">
+    <header>
+      <h1>Life on a Receipt Privacy Policy</h1>
+      <p class="meta">Flow Motion · Updated <time datetime={policy.updated}>{policy.updated}</time></p>
+    </header>
+    {policy.sections.map(({ heading, body }) => {
+      const emailIndex = heading === 'Contact' ? body.indexOf(site.email) : -1;
+      return (
+        <section>
+          <h2>{heading}</h2>
+          <p>{emailIndex === -1 ? body : (
+            <>{body.slice(0, emailIndex)}<a href={`mailto:${site.email}`}>{site.email}</a>{body.slice(emailIndex + site.email.length)}</>
+          )}</p>
+        </section>
+      );
+    })}
+  </article>
+</BaseLayout>

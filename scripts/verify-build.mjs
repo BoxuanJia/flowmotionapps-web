@@ -1,8 +1,9 @@
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-const routes=['/','/apps/','/apps/halovibe/','/video-wallpaper/','/support/','/privacy/','/apps/video-wallpaper/privacy/','/apps/halovibe/privacy/'];
+const receiptPrivacyRoute = '/apps/life-on-a-receipt/privacy/';
+const routes=['/','/apps/','/apps/halovibe/','/video-wallpaper/','/support/','/privacy/','/apps/video-wallpaper/privacy/','/apps/halovibe/privacy/',receiptPrivacyRoute];
 const fileFor=path=>join('dist',path.endsWith('/')?`${path}index.html`:path);
 const titles=new Set(), descriptions=new Set();
 let links=0;
@@ -32,4 +33,23 @@ assert(readFileSync('dist/404.html','utf8').includes('noindex, follow'));
 const migrated=readFileSync('src/pages/apps/video-wallpaper/privacy/index.astro','utf8');
 const body=migrated.match(/<div class="page-hero reading legal">([\s\S]*?)<\/div><\/BaseLayout>/)[1];
 assert.equal(createHash('sha256').update(body.replace(/\r\n/g, '\n')).digest('hex'), 'c68175f9012b241f7a665e530c77a6c9a2905853a3857fd14d975f4bfab6d1f8', 'Approved privacy body preserved');
-console.log(`PASS: ${routes.length} routes; ${links} local link/resource references; unique metadata; JSON-LD; sitemap; image attributes; 404 noindex; approved privacy body.`);
+
+const receiptPolicy = JSON.parse(readFileSync('src/data/life-on-a-receipt-privacy.json', 'utf8'));
+const receiptHtml = readFileSync(fileFor(receiptPrivacyRoute), 'utf8');
+const receiptTitle = 'Life on a Receipt Privacy Policy';
+const receiptEmail = 'jufengdongman@gmail.com';
+assert(receiptHtml.includes(`<title>${receiptTitle} | Flow Motion</title>`));
+assert(receiptHtml.includes(`<h1>${receiptTitle}</h1>`));
+assert(receiptHtml.includes(`<time datetime="${receiptPolicy.updated}">${receiptPolicy.updated}</time>`));
+assert(receiptHtml.includes(`<a href="mailto:${receiptEmail}">${receiptEmail}</a>`));
+assert(!receiptHtml.includes('name="robots" content="noindex'));
+assert(readFileSync(fileFor('/privacy/'), 'utf8').includes(`href="${receiptPrivacyRoute}"`));
+
+const receiptArticle = receiptHtml.match(/<article\b[^>]*>(.*?)<\/article>/s)?.[1] ?? '';
+const decodePolicyText = text => text.replace(/<\/?a\b[^>]*>/g, '')
+ .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"')
+ .replace(/&#(?:39|x27);/gi, "'").replaceAll('&amp;', '&').trim();
+const renderedSections = [...receiptArticle.matchAll(/<section>\s*<h2>(.*?)<\/h2>\s*<p>(.*?)<\/p>\s*<\/section>/gs)]
+ .map(([, heading, body]) => ({ heading: decodePolicyText(heading), body: decodePolicyText(body) }));
+assert.deepEqual(renderedSections, receiptPolicy.sections, 'Life on a Receipt policy text and section order');
+console.log(`PASS: ${routes.length} routes; ${links} local link/resource references; unique metadata; JSON-LD; sitemap; image attributes; 404 noindex; both approved policy checks.`);

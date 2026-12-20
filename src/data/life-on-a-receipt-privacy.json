@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-20",
+  "sections": [
+    {
+      "heading": "About this policy",
+      "body": "Flow Motion develops Life on a Receipt for Android. This policy explains how the app uses your information and the choices you have. You can create receipts without an account, without connecting Health Connect and with usage and diagnostics turned off."
+    },
+    {
+      "heading": "Photos, videos and receipts",
+      "body": "The app uses the photos, videos, text and dates you select to create receipts on your device. It may read a photo’s capture date, keep an editable copy or process frames from a short, silent video segment. We do not upload your media or receipts to our servers. The welcome receipt is saved when you finish the introduction. After that, you decide which receipts to keep in Wallet. Saved receipts can include photos, processed frames for replay, captions and any activity details you chose to print."
+    },
+    {
+      "heading": "Health Connect",
+      "body": "If you grant access, the app can read steps, distance, exercise sessions and active calories. Today uses available totals to show daily activity and progress toward your goals. In Moments, you can add steps for a date or a selected run’s duration, distance and pace. You can also enter details manually. The app does not write to Health Connect. We do not send health readings to analytics or use them for advertising. Our use of Health Connect data is subject to the Health Connect permissions policy, including its Limited Use requirements."
+    },
+    {
+      "heading": "Your health data choices",
+      "body": "You can leave activity details off a receipt and revoke access in Health Connect at any time. Revoking access stops new reads. Any readings already printed on a saved receipt remain there until you delete that receipt from Wallet. Deleting a receipt does not change your original Health Connect records."
+    },
+    {
+      "heading": "Saving and sharing",
+      "body": "Saving creates a separate image or video in your media library or the location you choose. Sharing gives the receiving app access to the exported file. Check the preview first. The file can show your photos, dates, words and health details. If you choose a cloud destination or enable photo backups, the provider may store a copy under its own settings and policies."
+    },
+    {
+      "heading": "Storage and security",
+      "body": "The app stores its database, working files and preferences in Android’s app-private storage. For sharing, it grants temporary read access to the exported file. Optional Firebase data is encrypted in transit. Copies you save outside the app are subject to the access controls of the destination you choose."
+    },
+    {
+      "heading": "Daily artwork",
+      "body": "The app includes illustrations that work offline. In versions with online artwork updates enabled, the app requests a list and artwork files over HTTPS. Cloudflare, our delivery provider, receives network information such as your IP address and the requested file to deliver and protect the service. These requests do not include your media, receipt contents or health readings."
+    },
+    {
+      "heading": "Optional usage and diagnostics",
+      "body": "Usage and diagnostics is off by default. If you turn it on in Settings, Google Firebase Analytics and Crashlytics can receive app interactions, installation and session identifiers, device and operating system details, crash reports and stack traces. Analytics can estimate your general location from a masked IP address and automatically record purchase details such as the product ID, name and price. We use these reports to understand feature use, measure purchase flows and fix problems. Our custom events contain action names only. They exclude receipt text, photos, amounts, health readings and purchase tokens."
+    },
+    {
+      "heading": "Turning diagnostics off",
+      "body": "In Settings, turn off Usage and diagnostics to stop new usage events. Restart the app to stop crash collection. This does not erase reports already received or change Google Play settings. Analytics retention depends on the property’s data retention settings. Firebase Crashlytics keeps crash stack traces and associated identifiers for 90 days before it starts removing them from live and backup systems."
+    },
+    {
+      "heading": "Google Play",
+      "body": "Google Play handles payments and ratings. The app checks product IDs, purchase tokens and order status to verify or restore Pro and stores your access and pending payment status locally. We do not receive your payment card number. Clearing app data does not cancel a purchase or delete your Play order history. You can restore eligible purchases through Google Play. We do not sell personal information or use receipt contents for targeted advertising."
+    },
+    {
+      "heading": "Removing local data",
+      "body": "You can delete individual receipts in Wallet. Unused receipt media may remain on the device until a startup cleanup finds that all related files are at least 14 days old and no longer in use. When you prepare another photo or clip, the app checks for drafts of that type older than one day. When you export again, it checks for temporary exports older than two days. To remove local app data and cached files, clear the app’s storage in Android settings. Delete separately saved or shared copies at their destinations."
+    },
+    {
+      "heading": "Backup and device transfer",
+      "body": "Android cloud backup can include preferences such as your last home tab and print vibration setting. The app excludes Wallet receipts and their media from cloud backup. A direct transfer to another device may include receipts, saved media, printed health details, illustrations and preferences. The app excludes cached Pro status and your diagnostics choice from both processes. You can manage Android backups in your device or Google account settings."
+    },
+    {
+      "heading": "Privacy requests",
+      "body": "If you email us, we receive your email address and the information you provide. We use them to respond to your request. Contact us about access, correction or deletion of information we handle. We cannot access or delete receipts stored only on your device. Please do not email private photos, receipts, health records or payment details."
+    },
+    {
+      "heading": "Contact",
+      "body": "Flow Motion · jufengdongman@gmail.com"
+    }
+  ]
+}
